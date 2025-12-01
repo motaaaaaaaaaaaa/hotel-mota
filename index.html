@@ -1,0 +1,316 @@
+<!--
+  Terra Madre - Pousada Ilhabela
+  Estrutura HTML separada do CSS
+-->
+
+Aqui está um código HTML + CSS básico que reproduz fielmente o site da Pousada Terra Madre – Ilhabela conforme o PDF e as capturas de tela que você enviou. É um site de uma única página (single-page) com menu fixo, seções de suítes, reservas e avaliações – tudo responsivo simples e limpo.
+HTML<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pousada Terra Madre - Ilhabela</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, Helvetica, sans-serif; line-height: 1.6; color: #333; background: #fff; }
+
+        /* Cabeçalho fixo */
+        header {
+            background: #0044cc;
+            color: white;
+            padding: 15px 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 28px; font-weight: bold; }
+        .logo span { font-size: 14px; display: block; margin-top: -5px; }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover, nav a.active { color: #ff4444; }
+        .search-icon { font-size: 24px; }
+
+        /* Banner principal */
+        .hero {
+            height: 80vh;
+            background: url(./fotos/fundo.jpg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+           
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        .search-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px 40px;
+            border-radius: 50px;
+            position: relative;
+            z-index: 1;
+        }
+        .search-box input {
+            border: none;
+            font-size: 28px;
+            width: 300px;
+            outline: none;
+            color: #9a3939;
+        }
+
+        /* Seções */
+        section { padding: 80px 20px; text-align: center; }
+        h1 { font-size: 48px; color: #0044cc; margin-bottom: 60px; }
+
+        /* Grid de suítes */
+        .suites-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .suite-card {
+            width: 300px;
+            cursor: pointer;
+        }
+        .suite-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .suite-card h3 {
+            font-size: 24px;
+            color: #0044cc;
+            margin: 15px 0;
+        }
+
+        /* Detalhe da suíte */
+        .suite-detail {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: left;
+            display: none;
+        }
+        .suite-detail.active { display: block; }
+        .back-btn { font-size: 40px; color: #0044cc; cursor: pointer; margin-bottom: 20px; }
+        .detail-images {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        .detail-images img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .price {
+            font-size: 42px;
+            font-weight: bold;
+            color: #0044cc;
+            margin: 40px 0;
+        }
+
+        /* Reservas */
+        .reservas {
+            background: #f9f9f9;
+        }
+        .vantagens {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+        .vantagem {
+            text-align: center;
+        }
+        .vantagem img {
+            width: 80px;
+        }
+
+        /* Avaliações */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .review {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .stars { color: #ffd700; font-size: 24px; }
+
+        footer {
+            background: #0044cc;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="logo">
+            <img src="./logo.png" alt="">
+        </div>
+        <nav>
+            <a href="#" class="search-icon">🔍</a>
+            <a href="#" class="active">Home</a>
+            <a href="#" >Suítes</a>
+            <a href="#">Reservas</a>
+            <a href="#">Avaliações</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="search-box">
+            <input type="text" placeholder="Suítes Delux...">
+        </div>
+    </div>
+
+    <!-- Lista de Suítes -->
+    <section id="suites">
+        <h1>Suítes</h1> 
+        <div class="suites-grid">
+            <div class="suite-card" onclick="mostrarSuite(1)">
+                <img src="./fotos/suite 1.jpg" alt="Suíte 1">
+                <h3>Suíte 1 (Básica)</h3>
+                <p>Ambiente moderno, cama ampla, cozinha completa e banheiro privativo.</p>
+            </div>
+            <div class="suite-card" onclick="mostrarSuite(2)">
+                <img src="./fotos/suite 2.jpg" alt="Suíte 2">
+                <h3>Suíte 2 (Primum)</h3>
+                <p>Estilo rústico, jardim tropical, cozinha gourmet e banheiro sofisticado.</p>
+            </div>
+            <div class="suite-card" onclick="mostrarSuite(3)">
+                <img src="./fotos/suite 3.jpg" alt="Suíte 3">
+                <h3>Suíte 3 (Delux)</h3>
+                <p>Experiência única com banheira, cama com dossel e decoração elegante.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detalhes das Suítes (inicialmente oculto) -->
+    <section class="suite-detail" id="detail1">
+        <div onclick="voltar()" class="back-btn">←</div>
+        <h1>Suíte 1 (Básica)</h1>
+        <div class="detail-images">
+            <img src="./fotos/s1 c.jpg" alt="">
+            <img src="./fotos/suite 1.jpg" alt="">
+            <img src="./fotos/s1 b.png" alt="">
+        </div>
+        <p>Este quarto oferece um ambiente moderno, confortável e acolhedor, com decoração vibrante e toques de cor que tornam o espaço ainda mais agradável. A acomodação conta com uma cama ampla, enxoval impecável, iluminação suave e detalhes decorativos em mosaico que trazem personalidade ao ambiente. O espaço inclui TV, mesa de trabalho e acesso direto ao banheiro privativo.<br><br>
+        A suite também dispõe de uma cozinha completa e contemporânea, equipada com armários planejados, fogão, forno, geladeira, pia espaçosa e uma charmosa área de refeições. O banheiro é moderno e bem iluminado, com um amplo espelho, bancada elegante, box em vidro e detalhes coloridos que complementam o estilo do apartamento.</p>
+        <div class="price">R$ 1.800</div>
+    </section>
+
+    <section class="suite-detail" id="detail2">
+        <div onclick="voltar()" class="back-btn">←</div>
+        <h1>Suíte 2 (Primum)</h1>
+        <div class="detail-images">
+            <img src="./fotos/s2 c.jpg" alt="">
+            <img src="./fotos/suite 2.jpg" alt="">
+            <img src="./fotos/s2 b.jpg" alt="">
+        </div>
+        <p>Esta encantador suite combina o charme rústico com o conforto moderno, oferecendo ambientes acolhedores e sofisticados. A cozinha ampla e iluminada conta com piso em cerâmica terracota, armários de madeira maciça, ilha central com tampo em pedra natural e um elegante suporte de ferro para panelas. Já o banheiro apresenta um design harmonioso com bancada em pedra, espelho emoldurado, detalhes em bronze e uma área de banho com revestimento em mosaico e vista para o jardim tropical.</p>
+        <div class="price">R$ 2.800</div>
+    </section>
+
+    <section class="suite-detail" id="detail3">
+        <div onclick="voltar()" class="back-btn">←</div>
+        <h1>Suíte 3 (Delux)</h1>
+        <div class="detail-images">
+            <img src="./fotos/s3 c.jpg" alt="">
+            <img src="./fotos/suite 3.jpg" alt="">
+            <img src="./fotos/s3 b.jpg" alt="">
+        </div>
+        <p>Esta suíte oferece uma experiência única de conforto e sofisticação, combinando elementos rústicos com toques de elegância. A decoração inclui cama com dossel e cortinas brancas, poltronas acolhedoras junto à janela e uma charmosa banheira sobre pedras decorativas, criando um ambiente de relaxamento absoluto. O banheiro integrado mantém o estilo com piso em tijolos, chuveiro revestido em pedra e bancada em madeira com espelhos ornamentados. A cozinha, espaçosa e iluminada, completa o espaço com armários em madeira nobre, ilha central e detalhes em cobre que reforçam o charme do ambiente.</p>
+        <div class="price">R$ 3.800</div>
+    </section>
+
+    <!-- Reservas -->
+    <section class="reservas" id="reservas">
+        <h1>Reservas</h1>
+        <p style="font-size:20px; margin:30px 0;">WhatsApp: 19-00000000</p>
+        <div class="vantagens">
+            <div class="vantagem">
+                <img src="./fotos/gif.jpg" alt="">
+                <p><strong>Vantagens exclusivas</strong></p>
+            </div>
+            <div class="vantagem">
+                <img src="./fotos/calculadora.jpg" alt="">
+                <p><strong>Pagamentos em até 6x</strong></p>
+            </div>
+            <div class="vantagem">
+                <img src="./fotos/layout_Página_1_Imagem_0003.jpg" alt="">
+                <p><strong>Melhor preço</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avaliações -->
+    <section id="avaliacoes">
+        <h1 style="color:#d00;">Avaliações</h1>
+        <div class="reviews-grid">
+            <div class="review">
+                <p>Um local muito confortavel e agradavel ADOREI</p>
+                <div class="stars">★★★★★</div>
+            </div>
+            <div class="review">
+                <p>Otima recpição</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+            <div class="review">
+                <p>Um lugar de muita paz</p>
+                <div class="stars">★★★★★</div>
+            </div>
+            <div class="review">
+                <p>Amei, voltarei sempre que possivel</p>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Pousada Terra Madre - Ilhabela. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        function mostrarSuite(num) {
+            document.querySelectorAll('.suite-detail').forEach(el => el.classList.remove('active'));
+            document.getElementById('detail'+num).classList.add('active');
+            document.getElementById('suites').style.display = 'none';
+            window.scrollTo(0,0);
+        }
+        function voltar() {
+            document.querySelectorAll('.suite-detail').forEach(el => el.classList.remove('active'));
+            document.getElementById('suites').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
